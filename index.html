@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <title>Surprise for Seshu!</title>
+    <style>
+        body { background-color: #0d1117; color: #58a6ff; font-family: 'Courier New', monospace; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; overflow: hidden; margin: 0; position: relative; }
+        
+        /* Floating Hearts Background */
+        .heart { position: absolute; color: rgba(255, 105, 180, 0.3); font-size: 20px; animation: float 5s linear infinite; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+
+        #code-terminal { width: 85%; max-width: 650px; background: rgba(0,0,0,0.7); padding: 20px; border-radius: 10px; border: 1px solid #30363d; box-shadow: 0 0 20px rgba(88, 166, 255, 0.2); }
+        .cursor { border-right: 3px solid #58a6ff; animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        #surprise-box { display: none; text-align: center; animation: zoomIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes zoomIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .cake-img { width: 150px; filter: drop-shadow(0 0 10px #ff69b4); margin-bottom: 20px; }
+        h1 { color: #ff69b4; text-shadow: 0 0 15px #ff69b4; font-size: 2.8rem; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .footer-note { color: white; font-size: 1.1rem; font-style: italic; margin-top: 15px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <div id="code-terminal"><span id="typewriter"></span><span class="cursor"></span></div>
+
+    <div id="surprise-box">
+        <img src="https://img.icons8.com/emoji/160/000000/birthday-cake.png" class="cake-img">
+        <h1>Happy Birthday Seshu ❣️✨</h1>
+        <p class="footer-note">"Nuvvu naaku dhorakadam na luck Nana!"</p>
+    </div>
+
+    <script>
+        // Create Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        const text = ">> Initializing Birthday Protocol...\n>> Loading Memories...\n>> Access Granted: 100%\n>> Seshu's Birthday Detected!\n>> System.out.println('LOVE YOU FOREVER');";
+        let i = 0;
+        const speed = 60;
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerText += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                setTimeout(() => {
+                    document.getElementById("code-terminal").style.display = "none";
+                    document.getElementById("surprise-box").style.display = "block";
+                }, 1500);
+            }
+        }
+        typeWriter();
+    </script>
+</body>
+</html>
